@@ -2,386 +2,294 @@
 ### Intelligent Plant Monitoring and Automated Irrigation System
 
 <p align="center">
-  **ARM7 LPC2148 | Embedded C | Sensor Interfacing | Real-Time Scheduling**
+  <img src="./Images/01-project-overview.jpg" alt="AgroTimer Project Overview" width="90%">
 </p>
 
 <p align="center">
-  An embedded systems prototype for intelligent plant monitoring and configurable irrigation control.
+  **ARM7 LPC2148 &nbsp; | &nbsp; Embedded C &nbsp; | &nbsp; Sensor Interfacing &nbsp; | &nbsp; RTC Scheduling**
 </p>
 
 <p align="center">
-  <img src="Images/01-project-overview.jpg" alt="AgroTimer Project Overview" width="85%">
+  An embedded systems prototype for plant monitoring and configurable irrigation control.
 </p>
 
 ---
 
-## Project Profile
+## Project Overview
 
 | Attribute | Details |
 |---|---|
-| Project Name | AgroTimer |
-| Project Category | Embedded Systems |
-| Controller | ARM7 LPC2148 |
+| Project | AgroTimer |
+| Domain | Embedded Systems |
+| Microcontroller | ARM7 LPC2148 |
 | Programming Language | Embedded C |
-| Development Environment | Keil µVision |
-| Simulation Platform | Proteus |
-| User Interface | 16x2 LCD and 4x4 Keypad |
-| Sensor Interfaces | Soil Moisture Sensor and LM35 |
+| Firmware IDE | Keil µVision |
+| Simulation Tool | Proteus |
+| Display | 16x2 LCD |
+| User Input | 4x4 Keypad |
+| Sensors | Soil Moisture Sensor, LM35 |
 | Time Management | RTC |
-| Control Modes | Automatic and Manual |
+| Operating Modes | Automatic and Manual |
+| Output Indicator | LED representing pump/motor status |
+
+## About the Project
+
+AgroTimer is a microcontroller-based plant-monitoring and irrigation-control prototype developed using the ARM7 LPC2148.
+
+The system integrates soil-moisture monitoring, temperature sensing, RTC functionality, and keypad-based configuration. Embedded C firmware coordinates the connected interfaces and displays system information through a 16x2 LCD.
+
+### Key Features
+
+- Soil-moisture monitoring.
+- LM35 temperature sensor interface.
+- Automatic and manual operating modes.
+- Configurable soil dry-limit setting.
+- RTC-based time and schedule configuration.
+- Maximum-runtime configuration.
+- Keypad-based user interaction.
+- Emergency-stop functionality.
 
 ---
 
-## 01. Executive Summary
+## System Architecture
 
-AgroTimer is an ARM7 LPC2148-based embedded systems project designed to demonstrate plant-condition monitoring and automated irrigation-control concepts.
-
-The prototype combines soil-moisture monitoring, temperature sensing, RTC-based scheduling, and keypad-driven configuration within a microcontroller-based control system.
-
-The firmware processes sensor inputs and user commands, evaluates configurable operating conditions, and presents system information through a 16x2 LCD.
-
-The design includes automatic and manual operating modes, dry-limit configuration, maximum-runtime settings, scheduled operation, and an emergency-stop function.
-
-**Engineering focus:** Microcontroller programming, peripheral interfacing, sensor integration, embedded control logic, and hardware simulation.
-
----
-
-## 02. Engineering Objective
-
-The objective is to develop a configurable plant-monitoring and irrigation-control prototype that demonstrates how a microcontroller can coordinate multiple input devices, user-interface peripherals, and control outputs.
-
-### Design Goals
-
-- Monitor soil-moisture conditions.
-- Interface an LM35 temperature sensor.
-- Implement automatic and manual control modes.
-- Provide configurable soil-moisture threshold settings.
-- Support RTC-based scheduling.
-- Configure maximum operating duration.
-- Display operating information through an LCD.
-- Accept user commands through a keypad.
-- Provide an emergency-stop facility.
-
----
-
-## 03. System Architecture
-
-The LPC2148 functions as the central processing unit. It coordinates sensor inputs, user-interface operations, time-based functions, and the pump-indicator output.
-
-### Architecture Overview
-
-```text
-                INPUT INTERFACES
-        +-----------------------------+
-        |                             |
-  Soil Moisture Sensor          LM35 Sensor
-        |                             |
-        +--------------+--------------+
-                       |
-                       v
-             +------------------+
-             |                  |
-             |   ARM7 LPC2148   |
-             |  Microcontroller |
-             |                  |
-             +--------+---------+
-                      |
-             +--------+---------+
-             |        |         |
-             v        v         v
-          16x2 LCD  4x4 Keypad  RTC
-             |        |         |
-             +--------+---------+
-                      |
-                      v
-              CONTROL LOGIC
-                      |
-             +--------+---------+
-             |                  |
-             v                  v
-       Pump Indicator       Emergency
-             LED              Stop
+```mermaid
+flowchart TB
+    A[Soil Moisture Sensor] --> M[ARM7 LPC2148]
+    B[LM35 Temperature Sensor] --> M
+    C[4x4 Keypad] --> M
+    D[RTC] <--> M
+    M --> E[16x2 LCD]
+    M --> F[Control Logic]
+    F --> G[LED Pump Status Indicator]
+    H[Emergency Stop Command] --> F
 ```
 
-*The diagram represents the functional architecture of the prototype, not a verified electrical pin-level schematic.*
+*Functional system architecture; not a pin-level wiring diagram.*
 
-### Functional Data Flow
+## Hardware and Interface Design
 
-1. Sensors provide environmental and soil-condition inputs.
-2. The LPC2148 processes available inputs.
-3. Keypad commands configure operating parameters.
-4. RTC functionality supports scheduled operation.
-5. The control logic evaluates the selected operating mode.
-6. The LCD presents system information.
-7. The LED represents the pump/motor operating state.
-
----
-
-## 04. Hardware Architecture
-
-| Hardware Component | Engineering Role |
+| Component | Purpose |
 |---|---|
-| ARM7 LPC2148 | Central control and processing |
+| LPC2148 | Main processing and control |
 | Soil Moisture Sensor | Soil-condition input |
-| LM35 | Temperature measurement |
-| 16x2 LCD | Display interface |
-| 4x4 Keypad | User input interface |
+| LM35 | Temperature-related input |
+| 16x2 LCD | System information and status |
+| 4x4 Keypad | User commands and settings |
 | RTC | Timekeeping and scheduling |
-| LED | Pump/motor state indication |
+| LED | Simulated pump/motor status |
 
-### Controller: ARM7 LPC2148
+## Firmware Features
 
-The LPC2148 is the main controller responsible for executing the embedded C firmware and coordinating the connected peripherals.
-
-### Sensor Interfaces
-
-**Soil Moisture Sensor**
-
-Provides soil-condition information to the control system for threshold-based decision-making.
-
-**LM35 Temperature Sensor**
-
-Provides temperature-related input for monitoring through the microcontroller interface.
-
-### User Interface
-
-**16x2 LCD:** Displays operating modes, readings, settings, and status information.
-
-**4x4 Keypad:** Allows the user to enter commands and configure system parameters.
-
----
-
-## 05. Firmware Architecture
-
-The firmware is developed in Embedded C using Keil µVision.
-
-The application is organized around the following functional modules.
-
-| Firmware Module | Responsibility |
+| Module | Function |
 |---|---|
-| GPIO Interface | Digital input/output control |
-| LCD Driver | Display initialization and data output |
-| Keypad Driver | Key scanning and input processing |
+| GPIO | Digital input/output handling |
+| LCD Driver | Display initialization and output |
+| Keypad Driver | Key scanning and command input |
 | Sensor Interface | Sensor input acquisition |
-| Temperature Monitoring | LM35-related temperature processing |
-| Control Logic | Automatic and manual operation |
-| RTC Interface | Time and scheduling functions |
-| Configuration Logic | Dry-limit and runtime settings |
-| Emergency Stop | Stop-control handling |
+| Temperature Monitoring | LM35 input processing |
+| Automatic Control | Soil-threshold-based operation |
+| Manual Control | Keypad-controlled operation |
+| RTC | Time and schedule functionality |
+| Configuration | Dry-limit and maximum-runtime settings |
+| Emergency Stop | User-triggered stop control |
 
-*This table describes the functional responsibilities of the system; it does not claim a particular source-code file structure.*
+## Operating Modes
 
----
+**Automatic Mode**
 
-## 06. Operating Modes and Functional Modules
+Uses soil-moisture information and the configured dry-limit value to determine the pump-indicator state according to the implemented control logic.
 
-### 6.1 Automatic Mode
+**Manual Mode**
 
-Automatic mode evaluates soil-moisture information against the configured dry-limit setting and uses the programmed control logic to determine the pump-indicator state.
+Allows user-controlled operation through keypad commands.
 
-### 6.2 Manual Mode
+**Configuration and Safety**
 
-Manual mode provides user-controlled operation through keypad commands.
-
-### 6.3 Dry-Limit Configuration
-
-The user can configure a soil-moisture threshold. The configured value is used by the automatic control logic.
-
-### 6.4 Temperature Monitoring
-
-The LM35 interface provides temperature-related information for system monitoring.
-
-### 6.5 RTC-Based Scheduling
-
-The RTC functionality supports time-based configuration and scheduled operating behaviour.
-
-### 6.6 Maximum Runtime Configuration
-
-The user can configure a maximum operating duration to support runtime control.
-
-### 6.7 Emergency Stop
-
-The emergency-stop facility provides a user-triggered mechanism to stop the operating process.
-
-### 6.8 LCD and Keypad Interaction
-
-The LCD provides visual feedback, while the keypad supports operating-mode selection and parameter configuration.
+Supports dry-limit adjustment, RTC scheduling, maximum-runtime configuration, and emergency-stop handling.
 
 ---
 
-## 07. System Execution Workflow
+## Project Implementation Gallery
 
-```text
-       SYSTEM INITIALIZATION
-                 |
-                 v
-       PERIPHERAL INITIALIZATION
-                 |
-                 v
-       SENSOR INPUT MONITORING
-                 |
-                 v
-       DISPLAY SYSTEM INFORMATION
-                 |
-                 v
-       USER MODE SELECTION
-                 |
-          +------+------+
-          |             |
-          v             v
-     AUTOMATIC        MANUAL
-       MODE            MODE
-          |             |
-          v             v
-     Evaluate        Keypad-Based
-     Soil Limit       Control
-          |             |
-          +------+------+
-                 |
-                 v
-       CHECK RUNTIME / SCHEDULE
-                 |
-                 v
-       UPDATE INDICATOR OUTPUT
-                 |
-                 v
-       EMERGENCY STOP CHECK
-                 |
-                 v
-         CONTINUE OPERATION
-```
+Project photographs showing the hardware setup, sensor interfaces, operating modes, and configuration screens.
 
-*Conceptual workflow illustrating the intended functional sequence.*
+### 01 — Hardware and System Setup
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/01-project-overview.jpg" alt="Project Overview" width="100%">
+      <p align="center"><strong>Project Overview</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/02-hardware-connections.jpg" alt="Hardware Connections" width="100%">
+      <p align="center"><strong>Hardware Connections</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="./Images/03-keypad-operation.jpg" alt="Keypad Operation" width="70%">
+      <p align="center"><strong>Keypad Operation</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 02 — Sensor Interfacing
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/04-soil-moisture-sensor1.jpg" alt="Soil Moisture Sensor Setup" width="100%">
+      <p align="center"><strong>Soil Moisture Sensor</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/05-soil-moisture-sensor.jpg" alt="Soil Moisture Sensor Interface" width="100%">
+      <p align="center"><strong>Sensor Interface</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="./Images/06-lm35-temperature-sensor.jpg" alt="LM35 Temperature Sensor" width="70%">
+      <p align="center"><strong>LM35 Temperature Interface</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 03 — Automatic Operation
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/07-automated-mode-off.jpg" alt="Automatic Mode Off" width="100%">
+      <p align="center"><strong>Automatic Mode — OFF</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/08-automated-mode-on.jpg" alt="Automatic Mode On" width="100%">
+      <p align="center"><strong>Automatic Mode — ON</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 04 — Dry-Limit Configuration
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/09-Dry-limit-set.jpg" alt="Dry Limit Setting" width="100%">
+      <p align="center"><strong>Dry-Limit Setting</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/10-Dry-limit-set1.jpg" alt="Configured Dry Limit" width="100%">
+      <p align="center"><strong>Configured Value</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 05 — Manual Operation
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/11-manual-mode-off.jpg" alt="Manual Mode Off" width="100%">
+      <p align="center"><strong>Manual Mode — OFF</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/12-manual-mode-on.jpg" alt="Manual Mode On" width="100%">
+      <p align="center"><strong>Manual Mode — ON</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 06 — RTC and Schedule Configuration
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/13-schedule-time.jpg" alt="Schedule Time" width="100%">
+      <p align="center"><strong>Schedule Configuration</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/14-schedule-time-set.jpg" alt="Schedule Time Set" width="100%">
+      <p align="center"><strong>Configured Schedule</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./Images/15-set-time.jpg" alt="Set Time" width="100%">
+      <p align="center"><strong>Time Setting</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/16-set-time1.jpg" alt="Configured Time" width="100%">
+      <p align="center"><strong>Configured Time</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 07 — Maximum Runtime
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./Images/17-Max-Runtime.jpg" alt="Maximum Runtime Setting" width="100%">
+      <p align="center"><strong>Maximum Runtime</strong></p>
+    </td>
+    <td width="50%">
+      <img src="./Images/18-Max-Runtime-set.jpg" alt="Maximum Runtime Configured" width="100%">
+      <p align="center"><strong>Configured Runtime</strong></p>
+    </td>
+  </tr>
+</table>
+
+### 08 — Emergency Stop
+
+<p align="center">
+  <img src="./Images/19-Emergency-stop.jpg" alt="Emergency Stop Interface" width="75%">
+</p>
+
+<p align="center"><strong>Emergency Stop Interface</strong></p>
 
 ---
 
-## 08. Hardware Implementation Gallery
+## Development Environment
 
-The following images document the implementation, sensor interfaces, user interaction, operating modes, and configuration screens.
-
-### 8.1 System Overview and Hardware Setup
-
-![Project Overview](Images/01-project-overview.jpg)
-
-![Hardware Connections](Images/02-hardware-connections.jpg)
-
-![Keypad Operation](Images/03-keypad-operation.jpg)
-
-### 8.2 Sensor Interfacing
-
-![Soil Moisture Sensor](Images/04-soil-moisture-sensor1.jpg)
-
-![Soil Moisture Sensor Interface](Images/05-soil-moisture-sensor.jpg)
-
-![LM35 Temperature Sensor](Images/06-lm35-temperature-sensor.jpg)
-
-### 8.3 Automatic Operating Mode
-
-![Automatic Mode OFF](Images/07-automated-mode-off.jpg)
-
-![Automatic Mode ON](Images/08-automated-mode-on.jpg)
-
-### 8.4 Soil Dry-Limit Configuration
-
-![Dry Limit Configuration](Images/09-Dry-limit-set.jpg)
-
-![Configured Dry Limit](Images/10-Dry-limit-set1.jpg)
-
-### 8.5 Manual Operating Mode
-
-![Manual Mode OFF](Images/11-manual-mode-off.jpg)
-
-![Manual Mode ON](Images/12-manual-mode-on.jpg)
-
-### 8.6 RTC and Schedule Configuration
-
-![Schedule Time](Images/13-schedule-time.jpg)
-
-![Configured Schedule](Images/14-schedule-time-set.jpg)
-
-![Set Time](Images/15-set-time.jpg)
-
-![Configured Time](Images/16-set-time1.jpg)
-
-### 8.7 Maximum Runtime Configuration
-
-![Maximum Runtime](Images/17-Max-Runtime.jpg)
-
-![Configured Maximum Runtime](Images/18-Max-Runtime-set.jpg)
-
-### 8.8 Emergency Stop
-
-![Emergency Stop](Images/19-Emergency-stop.jpg)
-
----
-
-## 09. Development and Simulation Environment
-
-### Firmware Development — Keil µVision
-
-Keil µVision is used for:
-
-- Embedded C source-code development.
-- LPC2148 project configuration.
-- Firmware compilation.
-- Generation of the microcontroller firmware output.
-
-### Circuit Design — Proteus
-
-Proteus is used for:
-
-- Circuit design and component interfacing.
-- Microcontroller-based simulation.
-- Observing the system's display and indicator behaviour.
+| Tool | Usage |
+|---|---|
+| Keil µVision | Embedded C development and firmware compilation |
+| Proteus | Circuit design and microcontroller simulation |
 
 ### Development Workflow
 
-```text
-Embedded C Development
-          |
-          v
-     Keil µVision
-          |
-          v
-   Firmware Compilation
-          |
-          v
-     Proteus Design
-          |
-          v
-  Simulation and Observation
+```mermaid
+flowchart LR
+    A[Embedded C Development] --> B[Keil µVision]
+    B --> C[Firmware Build]
+    C --> D[Proteus Circuit]
+    D --> E[Simulation]
+    E --> F[Functional Observation]
 ```
 
----
+## Functional Verification
 
-## 10. Verification and Test Observations
-
-The project implementation includes the following functional areas for observation.
-
-| Test Area | Verification Focus |
+| Area | Observation Focus |
 |---|---|
-| LCD Interface | Display and status information |
-| Keypad Interface | Key input and configuration |
-| Soil Moisture Sensor | Sensor input monitoring |
-| LM35 Interface | Temperature input |
-| Automatic Mode | Threshold-based control behaviour |
-| Manual Mode | User-controlled operation |
-| Dry-Limit Setting | Threshold configuration |
-| RTC Scheduling | Time configuration |
-| Maximum Runtime | Runtime setting |
+| LCD | Display and status information |
+| Keypad | User input and configuration |
+| Soil Sensor | Sensor input monitoring |
+| LM35 | Temperature-related input |
+| Automatic Mode | Threshold-based behaviour |
+| Manual Mode | Keypad-controlled operation |
+| Dry Limit | Threshold configuration |
+| RTC | Time configuration and scheduling |
+| Maximum Runtime | Runtime configuration |
 | Emergency Stop | Stop-control behaviour |
 
-These observations describe the implemented functional areas. No unsupported numerical accuracy, calibration, response-time, or irrigation-performance results are claimed.
+These are the functional areas represented in the implementation. No unmeasured calibration, accuracy, response-time, or field-performance figures are claimed.
 
----
-
-## 11. Repository Structure
+## Repository Structure
 
 ```text
 AgroTimer-Embedded-Irrigation-System/
-│
-├── Documentation/
-│   └── Project_Report.docx
 │
 ├── Images/
 │   ├── 01-project-overview.jpg
@@ -404,60 +312,47 @@ AgroTimer-Embedded-Irrigation-System/
 │   ├── 18-Max-Runtime-set.jpg
 │   └── 19-Emergency-stop.jpg
 │
+├── Documentation/
 ├── Keil_Project/
-│   └── Keil firmware and project files
-│
 ├── Proteus/
-│   └── Circuit design and simulation files
-│
 ├── .gitignore
 └── README.md
 ```
 
----
-
-## 12. Technical Limitations
+## Technical Limitations
 
 - The LED represents the pump/motor operating state.
 - A physical water pump is not connected to the prototype.
 - Actual water delivery and irrigation performance have not been demonstrated.
-- Sensor accuracy depends on the sensor characteristics, interfacing, and calibration.
-- Additional hardware validation is necessary before practical field deployment.
+- Sensor accuracy depends on sensor characteristics, interfacing, and calibration.
+- Practical deployment requires additional hardware integration and validation.
 
----
+## Future Enhancements
 
-## 13. Future Engineering Enhancements
-
-Potential future development opportunities include:
-
-- Physical pump integration using an appropriate driver circuit.
-- Wireless connectivity for remote system monitoring.
-- Mobile application-based control and configuration.
-- Sensor-data logging and historical analysis.
+- Physical pump integration through a suitable driver circuit.
+- Wireless monitoring and remote configuration.
+- Mobile application interface.
+- Sensor-data logging and analysis.
 - Improved sensor calibration.
-- Cloud-based plant-monitoring capabilities.
+- Cloud-connected monitoring.
 - Field testing with a complete irrigation installation.
 
----
+## Engineering Outcomes
 
-## 14. Engineering Outcome
+The project provides practical experience with:
 
-AgroTimer demonstrates practical exposure to ARM7 microcontroller programming and embedded-system integration.
-
-The project brings together:
-
-- Embedded C firmware development.
-- Sensor interfacing.
+- ARM7 LPC2148 microcontroller programming.
+- Embedded C development.
+- GPIO and peripheral interfacing.
 - LCD and keypad communication.
-- RTC-based time management.
+- Sensor-input monitoring.
+- RTC-based scheduling concepts.
 - Configurable control logic.
-- Hardware design and simulation.
-
-It provides a foundation for further development of microcontroller-based monitoring and automation applications.
+- Keil firmware development and Proteus simulation.
 
 ---
 
-## 15. Author Information
+## Author
 
 **Vaishnavi Anchala**
 
@@ -471,14 +366,14 @@ Embedded Systems Project
 
 **Development Tools:** Keil µVision and Proteus
 
-**GitHub:** [@vaishnavianchela21-alt](https://github.com/vaishnavianchela21-alt)
+**GitHub Profile:** [@vaishnavianchela21-alt](https://github.com/vaishnavianchela21-alt)
+
+**Project Repository:** [AgroTimer-Embedded-Irrigation-System](https://github.com/vaishnavianchela21-alt/AgroTimer-Embedded-Irrigation-System)
 
 ---
 
 <p align="center">
-  **AgroTimer**
-  <br>
-  Intelligent Plant Monitoring and Automated Irrigation System
-  <br>
-  <i>Embedded Systems | ARM7 LPC2148 | Embedded C</i>
+  **AgroTimer**<br>
+  Intelligent Plant Monitoring and Automated Irrigation System<br>
+  <i>ARM7 LPC2148 | Embedded C | Embedded Systems</i>
 </p>
