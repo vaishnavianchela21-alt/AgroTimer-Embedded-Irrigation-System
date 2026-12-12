@@ -1,0 +1,30 @@
+# Keil uVision temporary and build files
+Objects/
+Listings/
+*.bak
+*.dep
+*.crf
+*.o
+*.d
+*.lnp
+*.htm
+*.tra
+*.iex
+*.uvguix.*
+*.uvgui.*
+
+# Proteus temporary and backup files
+*.DBK
+*.PWI
+*.TMP
+*.log
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
+*.tmp
+
+# Editor temporary files
+*~
+*.swp
+*.swo
